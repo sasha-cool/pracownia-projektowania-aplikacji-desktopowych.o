@@ -1,0 +1,40 @@
+
+using System;
+using System.Windows;
+
+namespace WpfApp1
+{
+    public partial class MainWindow : Window
+    {
+        public MainWindow()
+        {
+            InitializeComponent();
+        }
+
+        private void Button_Click(object sender, RoutedEventArgs e)
+        {
+            string tekst = TextBox.Text;
+
+            if (string.IsNullOrWhiteSpace(tekst))
+            {
+                MessageBox.Show("Wpisz tekst!");
+                return;
+            }
+
+            if (DatePicker.SelectedDate == null)
+            {
+                MessageBox.Show("Wybierz termin!");
+                return;
+            }
+
+            DateTime termin = DatePicker.SelectedDate.Value;
+
+            string zadanie = tekst + " - " + termin.ToShortDateString();
+
+            ListView.Items.Add(zadanie);
+
+            TextBox.Clear();
+            DatePicker.SelectedDate = null;
+        }
+    }
+}
